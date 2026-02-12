@@ -1,0 +1,11 @@
+services:
+  xray-checker:
+    image: xray-checker
+    build:
+      context: ./xray-checker/
+      dockerfile: ./Dockerfile
+    environment:
+      - SUBSCRIPTION_URL=${SUBSCRIPTION_URL}
+    ports:
+      - "2112:2112"
+      - "10004:10003"
